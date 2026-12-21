@@ -1,0 +1,31 @@
+name: update
+
+on:
+  schedule:
+    - cron: "23 4 * * *" # daily: pick up the latest release without any cross-repo token
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate formula and cask for the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/update.sh
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet; then
+            echo "already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/mibee-nvr.rb)
+          git add Formula Casks
+          git commit -m "bump to ${version}"
+          git push
