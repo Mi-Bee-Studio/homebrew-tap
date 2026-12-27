@@ -1,6 +1,6 @@
 cask "mibee-nvr" do
-  version "0.16.3"
-  sha256 "c95919c53c6400ca9982f94eb610285f8e9d741f48353afa0436374b8ed5b1a2"
+  version "0.17.1"
+  sha256 "6b0d72c15070a0003fdf69ebb9641d472b7a77a819976714da3f48c7052b8e2b"
 
   url "https://github.com/Mi-Bee-Studio/MiBeeNvr/releases/download/v#{version}/MiBeeNVR-v#{version}-macOS-universal.dmg"
   name "MiBee NVR"
