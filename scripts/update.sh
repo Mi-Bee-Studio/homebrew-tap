@@ -213,7 +213,7 @@ EOF
 update_nvr
 update_headless MiBeeSteward mibee-steward MibeeSteward \
   "Self-hosted monitoring center for MiBee devices with an embedded web console" \
-  SHA256SUMS.center "linux-"
+  SHA256SUMS.center "-linux"
 update_headless MiBeeBell mibee-bell MibeeBell \
   "Lightweight self-hosted alert hub with a web UI" \
   checksums.txt ""
